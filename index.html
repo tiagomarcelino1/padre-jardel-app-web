@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padre Jardel Phellipe</title>
+<meta name="description" content="App do Padre Jardel Phellipe: boas-vindas, missas ao vivo, liturgia em áudio, Bíblia e Café com o Padre.">
+<meta name="theme-color" content="#5b3a29">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Padre Jardel">
+<style>
+:root{--marrom:#5b3a29;--marrom2:#3e2719;--dourado:#c9a227;--creme:#fff8ec;--papel:#fffdf7;--texto:#2b211a;--suave:#7a6a5f;--linha:#eadfc9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--creme);color:var(--texto);padding-bottom:86px}
+header{background:linear-gradient(160deg,var(--marrom2),var(--marrom));color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+header .topo{display:flex;gap:14px;align-items:center}header img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--dourado)}
+h1{font-size:1.35rem;margin:0}header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+main{max-width:720px;margin:0 auto;padding:16px}section.tela{display:none}section.tela.ativa{display:block}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(91,58,41,.07)}
+h2{margin:0 0 8px;font-size:1.15rem;color:var(--marrom)}h3{margin:0 0 6px;color:var(--marrom)}
+p{line-height:1.55}.suave{color:var(--suave);font-size:.92rem}
+video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+.foto{width:100%;border-radius:14px;max-height:420px;object-fit:cover}
+.btn{display:inline-block;background:var(--marrom);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;margin:6px 6px 0 0}
+.btn.dourado{background:var(--dourado);color:#2b211a}.btn.desativado{background:#cbbfae;color:#fff;pointer-events:none}
+.selo{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:#f3e5c3;color:var(--marrom)}
+.selo.vivo{background:#c0392b;color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--linha);text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 2px 8px;font-size:.72rem;color:var(--suave);cursor:pointer}
+nav button span{display:block;font-size:1.25rem}nav button.ativo{color:var(--marrom);font-weight:700}
+.faixa{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:13px 14px;margin:0 0 8px;font-size:1rem;cursor:pointer}
+.faixa.tocando{border-color:var(--dourado);background:#fff6dd;font-weight:700}
+audio{width:100%;margin:8px 0}input,textarea,select{width:100%;padding:12px;border:1px solid var(--linha);border-radius:12px;font-size:1rem;background:#fff;margin:6px 0}
+.versiculo{font-size:1.08rem;font-style:italic;color:var(--marrom)}
+</style>
+</head>
+<body>
+<header><div class="topo"><img src="foto-padre.jpg" alt="Padre Jardel Phellipe"><div><h1>Padre Jardel Phellipe</h1><p>Fé, Palavra e oração todos os dias 🙏</p></div></div></header>
+<main>
+<section class="tela ativa" id="tela-inicio">
+<div class="card"><h2>Boas-vindas</h2><video controls playsinline preload="metadata" poster="foto-padre.jpg" src="video/boas-vindas.mp4"></video><p>Seja muito bem-vindo(a) ao aplicativo do Padre Jardel Phellipe. Aqui você acompanha as missas ao vivo, ouve a liturgia do dia, lê a Bíblia e faz seu devocional no Café com o Padre.</p>
+<button class="btn dourado" id="btn-instalar" hidden>📲 Instalar o aplicativo</button>
+<p class="suave">Android: toque em “Instalar” ou no menu ⋮ do Chrome → “Instalar app”. iPhone: toque em Compartilhar ⬆️ → “Adicionar à Tela de Início”.</p></div>
+<div class="card"><p class="versiculo" id="versiculo-dia"></p><p class="suave" id="versiculo-ref"></p></div>
+<div class="card"><img class="foto" src="foto-padre.jpg" alt="Padre Jardel Phellipe"><p class="suave">Padre Jardel Phellipe — Paróquia Santo Antônio, Barbalha/CE.</p></div>
+</section>
+<section class="tela" id="tela-vivo">
+<div class="card"><h2>⛪ Paróquia Santo Antônio — Barbalha</h2><p><span class="selo" id="selo-paroquia">Verificando horários…</span></p><p id="proxima-missa" class="suave"></p><p>A transmissão da paróquia fica disponível <strong>somente nos horários de missa</strong>.</p><a class="btn desativado" id="btn-paroquia" href="https://www.youtube.com/@santoantoniobarbalhaoficial/live" target="_blank" rel="noopener">▶ Assistir à missa ao vivo</a>
+<table><tr><th>Local</th><th>Missas</th></tr>
+<tr><td><strong>Matriz</strong></td><td>Dom 9h e 18h30 · Ter, Qua e Sex 17h · Sáb 19h</td></tr>
+<tr><td><strong>Rosário</strong></td><td>Dom 6h · Seg 17h · Qui 19h · Sáb 16h</td></tr></table>
+<p class="suave">Grade de horários do protótipo — confirmar com a secretaria paroquial.</p></div>
+<div class="card"><h2>🎙️ Padre Jardel Phellipe</h2><p><span class="selo vivo">● Canal sempre disponível</span></p><p>Lives, pregações e orações do padre, a qualquer hora.</p><a class="btn dourado" href="https://www.youtube.com/@padrephellipejardelsh/live" target="_blank" rel="noopener">▶ Live do Padre Jardel</a><a class="btn" href="https://www.youtube.com/@padrephellipejardelsh" target="_blank" rel="noopener">Ver o canal</a></div>
+</section>
+<section class="tela" id="tela-liturgia">
+<div class="card"><h2>📖 Liturgia do dia em áudio</h2><p class="suave">Ouça as leituras na voz do Padre Jardel. Toque numa faixa para tocar; a próxima entra automaticamente.</p>
+<div id="lista-faixas"></div>
+<audio id="player" controls preload="metadata"></audio>
+<p><button class="btn" id="btn-anterior">⏮ Anterior</button><button class="btn" id="btn-proxima">Próxima ⏭</button></p>
+<label class="suave">Velocidade <select id="velocidade"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div>
+</section>
+<section class="tela" id="tela-biblia">
+<div class="card"><h2>✝️ Bíblia</h2><p class="versiculo" id="versiculo-biblia"></p><p class="suave" id="versiculo-biblia-ref"></p>
+<form id="busca-biblia"><input id="termo-biblia" placeholder="Buscar livro, capítulo ou palavra (ex.: Salmo 23)" aria-label="Buscar na Bíblia"><button class="btn dourado" type="submit">Buscar na Bíblia</button></form>
+<p><a class="btn" href="https://www.bibliaonline.com.br/" target="_blank" rel="noopener">Abrir Bíblia Online</a></p></div>
+<div class="card"><h3>Plano de leitura sugerido</h3><table>
+<tr><td>Segunda</td><td>Evangelho do dia</td></tr><tr><td>Terça</td><td>Salmos</td></tr><tr><td>Quarta</td><td>Cartas de São Paulo</td></tr><tr><td>Quinta</td><td>Atos dos Apóstolos</td></tr><tr><td>Sexta</td><td>Profetas</td></tr><tr><td>Sábado</td><td>Evangelho de domingo</td></tr><tr><td>Domingo</td><td>Liturgia da missa</td></tr></table></div>
+</section>
+<section class="tela" id="tela-cafe">
+<div class="card"><h2>☕ Café com o Padre</h2><p class="suave" id="cafe-data"></p><h3 id="cafe-titulo"></h3><p class="versiculo" id="cafe-versiculo"></p><p id="cafe-texto"></p><h3>Oração</h3><p id="cafe-oracao"></p></div>
+<div class="card"><h3>Meu diário de oração</h3><p class="suave">Escreva o que Deus falou ao seu coração hoje. Fica salvo neste aparelho.</p><textarea id="diario" rows="5" placeholder="Hoje eu agradeço por…"></textarea><button class="btn dourado" id="btn-diario">Salvar</button> <span class="suave" id="diario-ok"></span></div>
+</section>
+</main>
+<nav>
+<button data-tela="inicio" class="ativo"><span>🏠</span>Início</button>
+<button data-tela="vivo"><span>🔴</span>Ao Vivo</button>
+<button data-tela="liturgia"><span>🎧</span>Liturgia</button>
+<button data-tela="biblia"><span>✝️</span>Bíblia</button>
+<button data-tela="cafe"><span>☕</span>Café c/ Padre</button>
+</nav>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));document.querySelectorAll('section.tela').forEach(s=>s.classList.toggle('ativa',s.id==='tela-'+b.dataset.tela));window.scrollTo(0,0)});
+let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;document.getElementById('btn-instalar').hidden=false});
+document.getElementById('btn-instalar').onclick=async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;document.getElementById('btn-instalar').hidden=true};
+const versiculos=[["O Senhor é o meu pastor, nada me faltará.","Salmo 23,1"],["Tudo posso naquele que me fortalece.","Filipenses 4,13"],["Alegrai-vos sempre no Senhor.","Filipenses 4,4"],["O amor de Deus foi derramado em nossos corações.","Romanos 5,5"],["Eu sou o caminho, a verdade e a vida.","João 14,6"],["Não temas, porque eu estou contigo.","Isaías 41,10"],["Dai graças ao Senhor, porque ele é bom.","Salmo 118,1"]];
+const hoje=new Date(),diaAno=Math.floor((hoje-new Date(hoje.getFullYear(),0,0))/864e5),v=versiculos[diaAno%versiculos.length];
+for(const id of['versiculo-dia','versiculo-biblia'])document.getElementById(id).textContent='“'+v[0]+'”';
+for(const id of['versiculo-ref','versiculo-biblia-ref'])document.getElementById(id).textContent=v[1];
+const missas=[{local:'Rosário',dia:0,h:6,m:0},{local:'Matriz',dia:0,h:9,m:0},{local:'Matriz',dia:0,h:18,m:30},{local:'Rosário',dia:1,h:17,m:0},{local:'Matriz',dia:2,h:17,m:0},{local:'Matriz',dia:3,h:17,m:0},{local:'Rosário',dia:4,h:19,m:0},{local:'Matriz',dia:5,h:17,m:0},{local:'Rosário',dia:6,h:16,m:0},{local:'Matriz',dia:6,h:19,m:0}];
+const nomesDia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function atualizarVivo(){const agora=new Date();let proxima=null,aoVivo=null;
+for(let d=0;d<8;d++)for(const ms of missas){const ini=new Date(agora);ini.setDate(agora.getDate()+d);ini.setHours(ms.h,ms.m,0,0);if(ini.getDay()!==ms.dia)continue;const fim=new Date(ini.getTime()+90*6e4),abre=new Date(ini.getTime()-15*6e4);if(agora>=abre&&agora<=fim)aoVivo={...ms,ini};else if(ini>agora&&(!proxima||ini<proxima.ini))proxima={...ms,ini}}
+const selo=document.getElementById('selo-paroquia'),btn=document.getElementById('btn-paroquia'),txt=document.getElementById('proxima-missa');
+const fmt=x=>x.ini.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+if(aoVivo){selo.textContent='● AO VIVO AGORA — '+aoVivo.local;selo.classList.add('vivo');btn.classList.remove('desativado');txt.textContent='Missa das '+fmt(aoVivo)+' ('+aoVivo.local+'). Boa celebração!'}
+else{selo.textContent='Fora do horário de missa';selo.classList.remove('vivo');btn.classList.add('desativado');if(proxima)txt.textContent='Próxima missa: '+nomesDia[proxima.ini.getDay()]+' às '+fmt(proxima)+' — '+proxima.local+'. A transmissão abre 15 minutos antes.'}}
+atualizarVivo();setInterval(atualizarVivo,6e4);
+const faixas=[{t:'1ª Leitura',s:'audio/01-primeira-leitura.mp3'},{t:'Salmo (falado)',s:'audio/02-salmo-falado.mp3'},{t:'Salmo (cantado)',s:'audio/03-salmo-cantado.mp3'},{t:'2ª Leitura',s:'audio/04-segunda-leitura.mp3'},{t:'Evangelho',s:'audio/05-evangelho.mp3'}];
+const player=document.getElementById('player'),lista=document.getElementById('lista-faixas');let atual=-1;
+faixas.forEach((f,i)=>{const b=document.createElement('button');b.className='faixa';b.innerHTML='<span>'+(i+1)+'. '+f.t+'</span><span>▶</span>';b.onclick=()=>tocar(i);lista.appendChild(b)});
+function tocar(i){atual=(i+faixas.length)%faixas.length;player.src=faixas[atual].s;player.playbackRate=+document.getElementById('velocidade').value;player.play();[...lista.children].forEach((el,j)=>el.classList.toggle('tocando',j===atual))}
+player.onended=()=>{if(atual<faixas.length-1)tocar(atual+1)};
+document.getElementById('btn-proxima').onclick=()=>tocar(atual+1);
+document.getElementById('btn-anterior').onclick=()=>tocar(atual-1);
+document.getElementById('velocidade').onchange=e=>player.playbackRate=+e.target.value;
+document.getElementById('busca-biblia').onsubmit=e=>{e.preventDefault();const q=document.getElementById('termo-biblia').value.trim();if(q)open('https://www.bible.com/pt/search/bible?q='+encodeURIComponent(q),'_blank')};
+const cafe=[{t:'Comece o dia com Deus',v:'“De manhã, Senhor, escutas a minha voz.” (Sl 5,4)',x:'Antes do celular e das notícias, entregue o dia ao Senhor. Um café, a Palavra e cinco minutos de silêncio mudam o rumo do dia.',o:'Senhor, consagro a Ti este dia, meu trabalho e minha família. Amém.'},{t:'Confiança em meio à luta',v:'“Não temas, porque eu estou contigo.” (Is 41,10)',x:'A dificuldade de hoje não é o fim da história. Deus caminha com você no vale e na montanha.',o:'Jesus, eu confio em Vós. Dai-me serenidade e coragem. Amém.'},{t:'Gratidão que cura',v:'“Dai graças em todas as circunstâncias.” (1Ts 5,18)',x:'Liste três graças de ontem. A gratidão abre os olhos para os milagres escondidos na rotina.',o:'Obrigado, Senhor, por tudo o que já fizestes por mim. Amém.'},{t:'Perdoar para ser livre',v:'“Perdoai, e sereis perdoados.” (Lc 6,37)',x:'Guardar mágoa pesa no coração de quem guarda. Hoje, entregue essa pessoa a Deus e reze por ela.',o:'Senhor, dai-me um coração misericordioso como o Vosso. Amém.'},{t:'A Palavra que alimenta',v:'“Nem só de pão vive o homem.” (Mt 4,4)',x:'Leia o Evangelho do dia devagar, duas vezes. Guarde uma frase e repita-a ao longo do dia.',o:'Fala, Senhor, que o teu servo escuta. Amém.'},{t:'Maria, mãe que acolhe',v:'“Eis aí a tua mãe.” (Jo 19,27)',x:'Nos dias difíceis, corra para o colo da Mãe. Reze uma Ave-Maria entregando suas preocupações.',o:'Ave Maria, cheia de graça… rogai por nós. Amém.'},{t:'Domingo, dia do Senhor',v:'“Este é o dia que o Senhor fez.” (Sl 118,24)',x:'Prepare-se para a missa: chegue cedo, confesse-se quando puder e participe com o coração inteiro.',o:'Senhor, quero celebrar bem o vosso dia. Amém.'}];
+const c=cafe[hoje.getDay()];document.getElementById('cafe-data').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('cafe-titulo').textContent=c.t;document.getElementById('cafe-versiculo').textContent=c.v;document.getElementById('cafe-texto').textContent=c.x;document.getElementById('cafe-oracao').textContent=c.o;
+const diario=document.getElementById('diario');diario.value=localStorage.getItem('diario-'+hoje.toISOString().slice(0,10))||'';
+document.getElementById('btn-diario').onclick=()=>{localStorage.setItem('diario-'+hoje.toISOString().slice(0,10),diario.value);document.getElementById('diario-ok').textContent='Salvo ✓'};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
